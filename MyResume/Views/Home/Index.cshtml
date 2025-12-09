@@ -1,0 +1,168 @@
+﻿@model MyResume.Models.ResumeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <header class="mb-4 text-center">
+        <h1>@Model.FullName</h1>
+        <h4 class="text-muted">@Model.CurrentTitle</h4>
+        <p class="mt-2">
+            <strong>Email:</strong> @Model.Email |
+            <strong>Phone:</strong> @Model.Phone |
+            <strong>Location:</strong> @Model.Location
+        </p>
+        @if (Model.Languages?.Any() == true)
+        {
+            <p><strong>Languages:</strong> @string.Join(", ", Model.Languages)</p>
+        }
+    </header>
+
+    <!-- Profile -->
+    @if (!string.IsNullOrWhiteSpace(Model.ProfileSummary))
+    {
+        <section class="mb-4">
+            <h3>Profile</h3>
+            <p>@Model.ProfileSummary</p>
+        </section>
+    }
+
+    <!-- Technical Skills -->
+    @if (Model.TechnicalSkills?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Technical Skills</h3>
+            <ul class="list-inline">
+                @foreach (var skill in Model.TechnicalSkills)
+                {
+                    <li class="list-inline-item badge bg-secondary me-1 mb-1">@skill</li>
+                }
+            </ul>
+        </section>
+    }
+
+    <!-- Experience -->
+    @if (Model.Experience?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Experience</h3>
+            @foreach (var exp in Model.Experience)
+            {
+                <div class="mb-3">
+                    <h5>@exp.Role @if (!string.IsNullOrWhiteSpace(exp.Company))
+                    {@(" @ " + exp.Company)}</h5>
+                    <p class="text-muted">
+                        @exp.Start – @exp.End
+                    </p>
+
+                    @if (exp.TechStack?.Any() == true)
+                    {
+                        <p>
+                            <strong>Tech:</strong>
+                            @string.Join(", ", exp.TechStack)
+                        </p>
+                    }
+
+                    @if (exp.Responsibilities?.Any() == true)
+                    {
+                        <ul>
+                            @foreach (var item in exp.Responsibilities)
+                            {
+                                <li>@item</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+        </section>
+    }
+
+    <!-- Highlight Projects -->
+    @if (Model.HighlightProjects?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Key Projects</h3>
+            @foreach (var project in Model.HighlightProjects)
+            {
+                <div class="mb-3">
+                    <h5>@project.Name</h5>
+                    @if (!string.IsNullOrWhiteSpace(project.ShortDescription))
+                    {
+                        <p class="text-muted">@project.ShortDescription</p>
+                    }
+
+                    @if (project.TechStack?.Any() == true)
+                    {
+                        <p>
+                            <strong>Tech:</strong>
+                            @string.Join(", ", project.TechStack)
+                        </p>
+                    }
+
+                    @if (project.Highlights?.Any() == true)
+                    {
+                        <ul>
+                            @foreach (var h in project.Highlights)
+                            {
+                                <li>@h</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+        </section>
+    }
+
+    <!-- Awards -->
+    @if (Model.Awards?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Awards</h3>
+            <ul>
+                @foreach (var award in Model.Awards)
+                {
+                    <li>
+                        <strong>@award.Title</strong>
+                        @if (!string.IsNullOrWhiteSpace(award.YearOrContext))
+                        {
+                            @($" – {award.YearOrContext}")
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    <!-- Education -->
+    @if (Model.Education?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Education</h3>
+            @foreach (var edu in Model.Education)
+            {
+                <div class="mb-2">
+                    <h5>@edu.Degree</h5>
+                    <p class="mb-0"><strong>@edu.Institution</strong></p>
+                    <p class="text-muted mb-0">
+                        @if (!string.IsNullOrWhiteSpace(edu.Period))
+                        {@edu.Period}
+                        @if (!string.IsNullOrWhiteSpace(edu.ScoreOrGrade))
+                        {@($" | {edu.ScoreOrGrade}")}
+                    </p>
+                </div>
+            }
+        </section>
+    }
+
+    <!-- Hobbies -->
+    @if (Model.Hobbies?.Any() == true)
+    {
+        <section class="mb-4">
+            <h3>Hobbies</h3>
+            <p>@string.Join(", ", Model.Hobbies)</p>
+        </section>
+    }
+
+</div>

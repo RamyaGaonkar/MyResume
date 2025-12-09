@@ -1,0 +1,57 @@
+# Visual Studio / .NET
+.vs/
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.userprefs
+
+# Build results
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/packages/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Dotnet publish
+wwwroot/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# User secrets and local configuration
+secrets.json
+appsettings.Development.json
+
+# Ignore compiled binaries and generated files
+*.dll
+*.exe
+*.pdb
+
+# JetBrains Rider
+*.sln.iml
+
+# Others
+.env
+node_modules/
